@@ -1,0 +1,1 @@
+export const BASE_URL = "https://itunes-api-1mjk.onrender.com";

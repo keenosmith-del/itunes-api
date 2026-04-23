@@ -1,4 +1,4 @@
-const BASE_URL = "https://your-backend.onrender.com";
+import { BASE_URL } from "./config";
 
 // Get JWT token
 export async function getToken() {

@@ -4,6 +4,8 @@ import background from "/icon.png";
 
 import { useState } from "react";
 
+import { BASE_URL } from "../services/config";
+
 function DemoSearch({ setView, addToFavourites }) {
 
   const [searchTerm, setSearchTerm] = useState("");
@@ -33,7 +35,7 @@ function DemoSearch({ setView, addToFavourites }) {
         const tokenData = await tokenRes.json();
 
         const res = await fetch(
-          `http://localhost:5050/api/search?term=${searchTerm}&media=${mediaType}`,
+          `${BASE_URL}/api/search?term=${searchTerm}&media=${mediaType}`,
           {
             headers: {
               Authorization: `Bearer ${tokenData.token}`,

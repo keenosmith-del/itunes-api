@@ -4,6 +4,8 @@ import { useEffect } from "react";
 
 import Layout from "../components/Layout";
 
+import { BASE_URL } from "../services/config";
+
 function Home({ setView, addToFavourites }) {
   // modal state
   const [activeModal, setActiveModal] = useState(null);
@@ -21,34 +23,6 @@ function Home({ setView, addToFavourites }) {
   const [showNotif, setShowNotif] = useState(false);
 
   const [results, setResults] = useState([]);
-
-  // jwt
-  const testSearch = async () => {
-    try {
-      // 1. Get token
-      const tokenRes = await fetch(`${BASE_URL}/api/token`);
-      const tokenData = await tokenRes.json();
-
-      const token = tokenData.token;
-      console.log("TOKEN:", token);
-
-      // 2. Call your backend search route
-      const searchRes = await fetch(
-        "http://localhost:5050/api/search?term=drake&media=music",
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
-
-      const searchData = await searchRes.json();
-
-      console.log("SEARCH RESULTS:", searchData);
-    } catch (err) {
-      console.error("Search error:", err);
-    }
-  };
 
   const handleNotif = (message) => {
     setShowNotif(message);
@@ -83,7 +57,7 @@ function Home({ setView, addToFavourites }) {
         const randomTerm = terms[Math.floor(Math.random() * terms.length)];
 
         const res = await fetch(
-          `http://localhost:5050/api/search?term=${randomTerm}&media=music`,
+            `${BASE_URL}/api/search?term=${randomTerm}&media=music`,
           {
             headers: {
               Authorization: `Bearer ${tokenData.token}`,
